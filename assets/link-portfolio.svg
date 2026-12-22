@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="40" viewBox="0 0 144 40" role="img" aria-label="Portfolio">
+<title>Portfolio</title>
+<style>
+text{font-family:'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+.m{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.s{font-family:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;font-style:italic}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="card"><rect width="144" height="40" rx="20"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="144" height="40" fill="#16140f"/>
+<rect x="1" y="1" width="142" height="38" rx="19" fill="none" stroke="#3a352c" stroke-width="2"/>
+<g transform="translate(18 11) scale(.75)" fill="none" stroke="#ffb627" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></g>
+<text x="46" y="25.5" font-size="15" fill="#f3ead8" font-weight="600">Portfolio</text>
+</g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="180" viewBox="0 0 400 180" role="img" aria-label="Guest appearance: pull request 34733 to cypress-io/cypress, &quot;Persist spec list directory expansion state across reloads&quot;. Status: Open, in review">
+<title>Guest appearance: pull request 34733 to cypress-io/cypress, &quot;Persist spec list directory expansion state across reloads&quot;. Status: Open, in review</title>
+<style>
+text{font-family:'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+.m{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.s{font-family:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;font-style:italic}
+@keyframes dot{50%{opacity:.3}}.dot{animation:dot 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="card"><rect width="400" height="180" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="400" height="180" fill="#16140f"/>
+<rect x="1" y="1" width="398" height="178" rx="13" fill="none" stroke="#3a352c" stroke-width="2"/>
+<text x="16" y="42" font-size="21" fill="#f3ead8" font-weight="800">Guest appearance</text>
+<text x="16" y="65" font-size="12.5" fill="#a89f8b" class="m" >cypress-io/cypress #34733</text>
+<text x="16" y="95" font-size="17" fill="#d6ccb6" class="s">Persist spec list directory expansion</text><text x="16" y="119" font-size="17" fill="#d6ccb6" class="s">state across reloads</text>
+<rect x="16" y="138" width="149.5" height="26" rx="13" fill="#0d0c0a" stroke="#3a352c"/>
+<circle class="dot" cx="30" cy="151" r="4.5" fill="#5fdc8f"/><text x="41" y="155" font-size="12" fill="#f3ead8" class="m" >Open, in review</text>
+</g>
+</svg>

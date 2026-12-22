@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="340" viewBox="0 0 400 340" role="img" aria-label="A feature presentation: Praveen Kumar (PJ), Quality Engineer">
+<title>A feature presentation: Praveen Kumar (PJ), Quality Engineer</title>
+<style>
+text{font-family:'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+.m{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.s{font-family:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;font-style:italic}
+@keyframes film{to{transform:translateX(-24px)}}.film{animation:film 1.6s linear infinite}
+@keyframes flicker{0%,100%{opacity:1}22%{opacity:.86}25%{opacity:.97}61%{opacity:.9}64%{opacity:1}}
+.beam{animation:flicker 4.5s ease-in-out infinite}
+@keyframes scratch{0%,100%{transform:translateX(0)}35%{transform:translateX(200px)}70%{transform:translateX(80px)}}
+.scratch{animation:scratch 11s steps(9) infinite}
+.d,.leader{opacity:0}
+.leader{animation:leader 2.1s linear}
+@keyframes leader{0%,94%{opacity:1}100%{opacity:0}}
+.d{animation:digit .7s linear}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}
+@keyframes digit{0%,96%{opacity:1}100%{opacity:0}}
+.hand{animation:hand .7s linear 3;transform-origin:200px 170px}
+@keyframes hand{to{transform:rotate(360deg)}}
+.show{animation:show .9s ease-out 2s backwards}
+@keyframes show{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="card"><rect width="400" height="340" rx="14"/></clipPath><radialGradient id="beam" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#5a3f12" stop-opacity=".75"/><stop offset=".55" stop-color="#2a1d0c" stop-opacity=".5"/><stop offset="1" stop-color="#0d0c0a" stop-opacity="0"/></radialGradient></defs>
+<g clip-path="url(#card)"><rect width="400" height="340" fill="#0d0c0a"/>
+<rect class="beam" width="400" height="340" fill="url(#beam)"/>
+<rect class="scratch" x="72" width="1" height="340" fill="#f3ead8" opacity=".07"/>
+<g class="show"><text x="200" y="66" font-size="12" fill="#ffb627" class="m" text-anchor="middle" letter-spacing="3">A FEATURE PRESENTATION</text>
+<text x="32" y="142" font-size="78" fill="#f3ead8" font-weight="900" textLength="336" lengthAdjust="spacingAndGlyphs" >PRAVEEN</text><text x="32" y="212" font-size="78" fill="#f3ead8" font-weight="900" textLength="216" lengthAdjust="spacingAndGlyphs" >KUMAR</text><text x="262" y="212" font-size="78" fill="#ffb627" font-weight="900" textLength="106" lengthAdjust="spacingAndGlyphs" >(PJ)</text>
+<text x="200" y="250" font-size="20" fill="#d6ccb6" class="s" text-anchor="middle">Quality Engineer, plot-hole detective</text><text x="200" y="284" font-size="11.5" fill="#a89f8b" class="m" text-anchor="middle">Code by day, cinema by night</text></g>
+<g class="leader"><path d="M0 170H400M200 0V340" stroke="#3a352c" stroke-width="1.5"/>
+<circle cx="200" cy="170" r="92" fill="none" stroke="#d6ccb6" stroke-width="2.5"/><circle cx="200" cy="170" r="78" fill="none" stroke="#d6ccb6" stroke-width="1.5"/>
+<path class="hand" d="M200 170V78" stroke="#ffb627" stroke-width="3"/></g>
+<text class="d d0" x="200" y="209" font-size="110" font-weight="900" fill="#f3ead8" text-anchor="middle">3</text><text class="d d1" x="200" y="209" font-size="110" font-weight="900" fill="#f3ead8" text-anchor="middle">2</text><text class="d d2" x="200" y="209" font-size="110" font-weight="900" fill="#f3ead8" text-anchor="middle">1</text>
+<rect y="0" width="400" height="22" fill="#0d0c0a"/><g class="film"><rect x="6" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="30" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="54" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="78" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="102" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="126" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="150" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="174" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="198" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="222" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="246" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="270" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="294" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="318" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="342" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="366" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="390" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="414" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="438" y="6" width="13" height="10" rx="2.5" fill="#2a2620"/></g><rect y="318" width="400" height="22" fill="#0d0c0a"/><g class="film"><rect x="6" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="30" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="54" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="78" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="102" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="126" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="150" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="174" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="198" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="222" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="246" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="270" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="294" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="318" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="342" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="366" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="390" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="414" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/><rect x="438" y="324" width="13" height="10" rx="2.5" fill="#2a2620"/></g>
+</g>
+</svg>

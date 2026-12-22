@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="212" viewBox="0 0 402 212" role="img" aria-label="my-portfolio: My site, staged like a night at the cinema: film diary, soundtrack and darkroom. Visit the site">
+<title>my-portfolio: My site, staged like a night at the cinema: film diary, soundtrack and darkroom. Visit the site</title>
+<style>
+text{font-family:'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+.m{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.s{font-family:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;font-style:italic}
+@keyframes roll{to{transform:rotate(360deg)}}.roll{transform-origin:48px 48px;animation:roll 9s linear infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}.go{animation:nudge 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="card"><rect width="402" height="212" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="402" height="212" fill="#16140f"/>
+<rect x="1" y="1" width="400" height="210" rx="13" fill="none" stroke="#3a352c" stroke-width="2"/>
+<g transform="translate(286 20)"><path d="M48 88H96" stroke="#a78bfa" stroke-width="4"/><g class="roll"><circle cx="48" cy="48" r="40" fill="#a78bfa"/><circle cx="71" cy="48" r="9" fill="#16140f"/><circle cx="55.1" cy="69.9" r="9" fill="#16140f"/><circle cx="29.4" cy="61.5" r="9" fill="#16140f"/><circle cx="29.4" cy="34.5" r="9" fill="#16140f"/><circle cx="55.1" cy="26.1" r="9" fill="#16140f"/><circle cx="48" cy="48" r="4" fill="#16140f"/></g></g>
+<text x="22" y="38" font-size="12" fill="#ffb627" class="m" >Biopic</text>
+<text x="22" y="70" font-size="29" fill="#f3ead8" font-weight="800">my-portfolio</text>
+<text x="22" y="97" font-size="15" fill="#d6ccb6" >My site, staged like a night at</text><text x="22" y="117" font-size="15" fill="#d6ccb6" >the cinema: film diary,</text><text x="22" y="137" font-size="15" fill="#d6ccb6" >soundtrack and darkroom.</text>
+<path d="M22 166H380" stroke="#3a352c" stroke-width="1"/>
+<circle cx="28" cy="187" r="5" fill="#e5533a"/><text x="40" y="191" font-size="12" fill="#a89f8b" class="m" >Astro, Dec 2026</text>
+<g class="go"><text x="362" y="191.5" font-size="14" fill="#ffb627" font-weight="700" text-anchor="end">Visit the site</text><path d="M368 187h11m-4.5-4.5l4.5 4.5-4.5 4.5" fill="none" stroke="#ffb627" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

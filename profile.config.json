@@ -1,0 +1,51 @@
+{
+  "login": "pj-18",
+  "name": "Praveen Kumar",
+  "nickname": "PJ",
+  "role": "Quality Engineer",
+  "tagline": "Plot-hole detective",
+  "motto": "Code by day, cinema by night",
+  "url": "https://urstrulypj.in/",
+  "timeZone": "Asia/Kolkata",
+  "links": [
+    { "id": "portfolio", "label": "Portfolio", "url": "https://urstrulypj.in/" },
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/praveenponduru/" },
+    { "id": "letterboxd", "label": "Letterboxd", "url": "https://letterboxd.com/pj_18/" },
+    { "id": "instagram", "label": "Instagram", "url": "https://www.instagram.com/frames.by.pj/" }
+  ],
+  "projects": [
+    {
+      "repo": "gambit",
+      "genre": "Strategy",
+      "blurb": "A chess tournament organizer: import the players, draw the bracket, run every round.",
+      "cta": "View code",
+      "url": "https://github.com/pj-18/gambit",
+      "art": "bracket"
+    },
+    {
+      "repo": "bms-availability",
+      "genre": "Thriller",
+      "blurb": "Watches BookMyShow and emails me the moment seats open up. Runs on GitHub Actions.",
+      "cta": "View code",
+      "url": "https://github.com/pj-18/bms-availability",
+      "art": "seats"
+    },
+    {
+      "repo": "imdb-randomizer",
+      "genre": "Adventure",
+      "blurb": "Spin a wheel to pick tonight's film from the IMDb Top 250. Watched ones never return.",
+      "cta": "Spin the wheel",
+      "url": "https://pj-18.github.io/imdb-randomizer/",
+      "art": "wheel"
+    },
+    {
+      "repo": "my-portfolio",
+      "genre": "Biopic",
+      "blurb": "My site, staged like a night at the cinema: film diary, soundtrack and darkroom.",
+      "cta": "Visit the site",
+      "url": "https://urstrulypj.in/",
+      "art": "reel"
+    }
+  ],
+  "guest": "https://github.com/cypress-io/cypress/pull/34733"
+}

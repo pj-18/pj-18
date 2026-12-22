@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="212" viewBox="0 0 402 212" role="img" aria-label="bms-availability: Watches BookMyShow and emails me the moment seats open up. Runs on GitHub Actions. View code">
+<title>bms-availability: Watches BookMyShow and emails me the moment seats open up. Runs on GitHub Actions. View code</title>
+<style>
+text{font-family:'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+.m{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.s{font-family:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;font-style:italic}
+@keyframes free{0%,35%{fill:#4a4338}45%,90%{fill:#5fdc8f}}.f0,.f1,.f2{animation:free 4.5s ease-in-out infinite}.f1{animation-delay:.5s}.f2{animation-delay:1.2s}
+@keyframes nudge{50%{transform:translateX(4px)}}.go{animation:nudge 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="card"><rect width="402" height="212" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="402" height="212" fill="#16140f"/>
+<rect x="1" y="1" width="400" height="210" rx="13" fill="none" stroke="#3a352c" stroke-width="2"/>
+<g transform="translate(286 20)"><path d="M10 14Q48 4 86 14" fill="none" stroke="#d6ccb6" stroke-width="3" stroke-linecap="round"/><rect  x="5" y="30" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="20" y="30" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="35" y="30" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="50" y="30" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="65" y="30" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="80" y="30" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="5" y="46" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="20" y="46" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="35" y="46" width="11" height="11" rx="3" fill="#4a4338"/><rect class="f0" x="50" y="46" width="11" height="11" rx="3" fill="#5fdc8f"/><rect class="f1" x="65" y="46" width="11" height="11" rx="3" fill="#5fdc8f"/><rect  x="80" y="46" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="5" y="62" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="20" y="62" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="35" y="62" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="50" y="62" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="65" y="62" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="80" y="62" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="5" y="78" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="20" y="78" width="11" height="11" rx="3" fill="#4a4338"/><rect class="f2" x="35" y="78" width="11" height="11" rx="3" fill="#5fdc8f"/><rect  x="50" y="78" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="65" y="78" width="11" height="11" rx="3" fill="#4a4338"/><rect  x="80" y="78" width="11" height="11" rx="3" fill="#4a4338"/></g>
+<text x="22" y="38" font-size="12" fill="#ffb627" class="m" >Thriller</text>
+<text x="22" y="70" font-size="29" fill="#f3ead8" font-weight="800">bms-availability</text>
+<text x="22" y="97" font-size="15" fill="#d6ccb6" >Watches BookMyShow and emails me</text><text x="22" y="117" font-size="15" fill="#d6ccb6" >the moment seats open up. Runs</text><text x="22" y="137" font-size="15" fill="#d6ccb6" >on GitHub Actions.</text>
+<path d="M22 166H380" stroke="#3a352c" stroke-width="1"/>
+<circle cx="28" cy="187" r="5" fill="#2fa565"/><text x="40" y="191" font-size="12" fill="#a89f8b" class="m" >Python, Nov 2026</text>
+<g class="go"><text x="362" y="191.5" font-size="14" fill="#ffb627" font-weight="700" text-anchor="end">View code</text><path d="M368 187h11m-4.5-4.5l4.5 4.5-4.5 4.5" fill="none" stroke="#ffb627" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

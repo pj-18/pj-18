@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="212" viewBox="0 0 402 212" role="img" aria-label="gambit: A chess tournament organizer: import the players, draw the bracket, run every round. View code">
+<title>gambit: A chess tournament organizer: import the players, draw the bracket, run every round. View code</title>
+<style>
+text{font-family:'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+.m{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.s{font-family:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;font-style:italic}
+@keyframes draw{0%{stroke-dashoffset:150}45%,100%{stroke-dashoffset:0}}.win{stroke-dasharray:150;animation:draw 5s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}.go{animation:nudge 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="card"><rect width="402" height="212" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="402" height="212" fill="#16140f"/>
+<rect x="1" y="1" width="400" height="210" rx="13" fill="none" stroke="#3a352c" stroke-width="2"/>
+<g transform="translate(286 20)"><path d="M8 12h22v24H8M30 24h24M8 60h22v24H8M30 72h24M54 24v48M54 48h26" fill="none" stroke="#3a352c" stroke-width="3"/>
+<path class="win" d="M8 36h22V24h24v24h26" fill="none" stroke="#ffb627" stroke-width="3"/>
+<circle cx="8" cy="12" r="4.5" fill="#a89f8b"/><circle cx="8" cy="36" r="4.5" fill="#ffb627"/><circle cx="8" cy="60" r="4.5" fill="#a89f8b"/><circle cx="8" cy="84" r="4.5" fill="#a89f8b"/><circle cx="84" cy="48" r="7" fill="#ffb627"/></g>
+<text x="22" y="38" font-size="12" fill="#ffb627" class="m" >Strategy</text>
+<text x="22" y="70" font-size="29" fill="#f3ead8" font-weight="800">gambit</text>
+<text x="22" y="97" font-size="15" fill="#d6ccb6" >A chess tournament organizer:</text><text x="22" y="117" font-size="15" fill="#d6ccb6" >import the players, draw the</text><text x="22" y="137" font-size="15" fill="#d6ccb6" >bracket, run every round.</text>
+<path d="M22 166H380" stroke="#3a352c" stroke-width="1"/>
+<circle cx="28" cy="187" r="5" fill="#3f7fe6"/><text x="40" y="191" font-size="12" fill="#a89f8b" class="m" >TypeScript, Aug 2026</text>
+<g class="go"><text x="362" y="191.5" font-size="14" fill="#ffb627" font-weight="700" text-anchor="end">View code</text><path d="M368 187h11m-4.5-4.5l4.5 4.5-4.5 4.5" fill="none" stroke="#ffb627" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

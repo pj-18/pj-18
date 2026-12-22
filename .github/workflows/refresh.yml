@@ -1,0 +1,38 @@
+name: Refresh the cards
+
+# Every morning, whenever the config or scripts change, and on demand (Actions tab → Run workflow).
+on:
+  schedule:
+    - cron: '17 23 * * *' # 04:47 IST
+  push:
+    branches: [main]
+    paths: [profile.config.json, 'scripts/**', .github/workflows/refresh.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the redrawn cards
+
+concurrency:
+  group: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test scripts/cards.test.mjs
+      - run: node scripts/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the new cards
+        run: |
+          git add assets
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the cards"
+          git push

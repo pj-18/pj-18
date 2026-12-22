@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="212" viewBox="0 0 402 212" role="img" aria-label="imdb-randomizer: Spin a wheel to pick tonight&#39;s film from the IMDb Top 250. Watched ones never return. Spin the wheel">
+<title>imdb-randomizer: Spin a wheel to pick tonight&#39;s film from the IMDb Top 250. Watched ones never return. Spin the wheel</title>
+<style>
+text{font-family:'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif}
+.m{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.s{font-family:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;font-style:italic}
+@keyframes spin{0%{transform:rotate(0)}70%,100%{transform:rotate(1125deg)}}.spin{transform-origin:48px 50px;animation:spin 6s cubic-bezier(.15,.75,.2,1) infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}.go{animation:nudge 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="card"><rect width="402" height="212" rx="14"/></clipPath></defs>
+<g clip-path="url(#card)"><rect width="402" height="212" fill="#16140f"/>
+<rect x="1" y="1" width="400" height="210" rx="13" fill="none" stroke="#3a352c" stroke-width="2"/>
+<g transform="translate(286 20)"><g class="spin"><path d="M48 50L88 50A40 40 0 0 1 76.3 78.3Z" fill="#ffb627" stroke="#16140f" stroke-width="2"/><path d="M48 50L76.3 78.3A40 40 0 0 1 48 90Z" fill="#4a4338" stroke="#16140f" stroke-width="2"/><path d="M48 50L48 90A40 40 0 0 1 19.7 78.3Z" fill="#ff5a3c" stroke="#16140f" stroke-width="2"/><path d="M48 50L19.7 78.3A40 40 0 0 1 8 50Z" fill="#2f2a22" stroke="#16140f" stroke-width="2"/><path d="M48 50L8 50A40 40 0 0 1 19.7 21.7Z" fill="#ffb627" stroke="#16140f" stroke-width="2"/><path d="M48 50L19.7 21.7A40 40 0 0 1 48 10Z" fill="#4a4338" stroke="#16140f" stroke-width="2"/><path d="M48 50L48 10A40 40 0 0 1 76.3 21.7Z" fill="#ff5a3c" stroke="#16140f" stroke-width="2"/><path d="M48 50L76.3 21.7A40 40 0 0 1 88 50Z" fill="#2f2a22" stroke="#16140f" stroke-width="2"/></g><circle cx="48" cy="50" r="8" fill="#f3ead8"/><path d="M40 2h16l-8 14Z" fill="#f3ead8"/></g>
+<text x="22" y="38" font-size="12" fill="#ffb627" class="m" >Adventure</text>
+<text x="22" y="70" font-size="29" fill="#f3ead8" font-weight="800">imdb-randomizer</text>
+<text x="22" y="97" font-size="15" fill="#d6ccb6" >Spin a wheel to pick tonight&#39;s</text><text x="22" y="117" font-size="15" fill="#d6ccb6" >film from the IMDb Top 250.</text><text x="22" y="137" font-size="15" fill="#d6ccb6" >Watched ones never return.</text>
+<path d="M22 166H380" stroke="#3a352c" stroke-width="1"/>
+<circle cx="28" cy="187" r="5" fill="#c98a10"/><text x="40" y="191" font-size="12" fill="#a89f8b" class="m" >JavaScript, Dec 2026</text>
+<g class="go"><text x="362" y="191.5" font-size="14" fill="#ffb627" font-weight="700" text-anchor="end">Spin the wheel</text><path d="M368 187h11m-4.5-4.5l4.5 4.5-4.5 4.5" fill="none" stroke="#ffb627" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>
