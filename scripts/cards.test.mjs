@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { build, toStats } from './build.mjs';
-import { calendarCard, castCard, drawAll, esc, guestCard, heat, linkButton, wrap } from './cards.mjs';
+import { calendarCard, castCard, drawAll, esc, guestCard, heat, linkButton, titleCard, wrap } from './cards.mjs';
 
 const root = new URL('../', import.meta.url);
 const config = JSON.parse(await readFile(new URL('profile.config.json', root), 'utf8'));
@@ -104,6 +104,31 @@ test('languages: this repo is left out, small ones fold into Other', () => {
 test('the pull request is labelled with its real state', () => {
   for (const [state, words] of [['OPEN', 'Open, in review'], ['MERGED', 'Merged'], ['CLOSED', 'Closed']]) {
     assert.ok(guestCard({ number: 1, title: 'x', state, repo: 'a/b' }).includes(`>${words}<`));
+  }
+});
+
+test('the title is never stretched, and a long name still fits', () => {
+  for (const narrow of [false, true]) {
+    const size = (name) => {
+      const xml = titleCard({ ...config, name }, { narrow });
+      assertWellFormed(xml, 'title');
+      assert.ok(!xml.includes('textLength'), 'the title is stretched to fit');
+      return Number(xml.match(/<text class="c" [^>]*font-size="([\d.]+)"/)[1]);
+    };
+    assert.ok(size(config.name) >= 75);
+    assert.ok(size(`${config.name} the Second`) < size(config.name));
+  }
+});
+
+test('every card carries the fonts its text is set in', () => {
+  const files = drawAll(config, toStats(config, answer({ count: () => 1 })));
+  for (const [name, xml] of Object.entries(files)) {
+    const has = (family, weight) => new RegExp(`font-family:'${family}';font-weight:${weight};`).test(xml);
+    if (/class="c[ "]/.test(xml)) assert.ok(has('Archivo Condensed', 850), `${name}: condensed`);
+    if (xml.includes('<tspan font-weight="250"')) assert.ok(has('Archivo Condensed', 250), `${name}: thin brackets`);
+    if (xml.includes('class="s"')) assert.ok(has('Instrument Serif', 400), `${name}: serif`);
+    if (/class="m" (?![^>]*font-weight)/.test(xml)) assert.ok(has('JetBrains Mono', 400), `${name}: mono`);
+    if (/class="m" [^>]*font-weight="700"/.test(xml)) assert.ok(has('JetBrains Mono', 700), `${name}: bold mono`);
   }
 });
 
