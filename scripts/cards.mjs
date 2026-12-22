@@ -31,7 +31,7 @@ function facesFor(body, archivo) {
 const C = {
   ink: '#0d0c0a', panel: '#16140f', hole: '#2a2620', line: '#3a352c',
   paper: '#f3ead8', dim: '#d6ccb6', muted: '#a89f8b',
-  amber: '#ffb627', red: '#ff5a3c', green: '#5fdc8f', violet: '#a78bfa', pink: '#ff4d8d',
+  amber: '#ffb627', red: '#ff5a3c', green: '#5fdc8f', violet: '#a78bfa', blue: '#8fb8e8',
   buttonInk: '#1b191c',
 };
 const F = {
@@ -215,7 +215,7 @@ ${t(x + logoW + (logo ? gap : 0), baseline, size, C.buttonInk, link.label, `font
 
 /* ---------- admit-one ticket ---------- */
 
-// A dark pass with a tear-off stub in the pink of the PJ ticket logo. The notches and the perforation are real holes, so the page shows through.
+// A dark pass with a soft blue tear-off stub: moonlight to the title card's warm lamp. The notches and the perforation are real holes, so the page shows through.
 export function ticketCard(config, stats, { narrow = false } = {}) {
   const w = narrow ? 400 : 808;
   const h = narrow ? 372 : 200;
@@ -233,13 +233,13 @@ export function ticketCard(config, stats, { narrow = false } = {}) {
     .map(([value, label, note], i) => {
       const x = pad + (narrow ? i % 2 : i) * colW;
       const y = narrow ? 106 + Math.floor(i / 2) * 112 : 122;
-      return `<g class="in" style="animation-delay:${n1(0.12 * i)}s">${poster(x, y, size, i ? C.paper : C.pink, value)}${mono(x, y + 26, 12.5, C.paper, label, 'font-weight="600"')}${mono(x, y + 44, 11, C.muted, note)}</g>`;
+      return `<g class="in" style="animation-delay:${n1(0.12 * i)}s">${poster(x, y, size, i ? C.paper : C.blue, value)}${mono(x, y + 26, 12.5, C.paper, label, 'font-weight="600"')}${mono(x, y + 44, 11, C.muted, note)}</g>`;
     })
     .join('\n');
   const rules = narrow ? `M${pad} 164H${w - pad}M194 68V150M194 180V262` : `M157 80V166M300 80V166M443 80V166`;
   const updated = `Updated ${stats.printed}`;
   const headY = narrow ? 42 : 44;
-  const head = `${mono(pad, headY, 12, C.pink, narrow ? `THE ${config.nickname} SHOW` : `THE ${config.nickname} SHOW, LIVE FROM GITHUB`, 'font-weight="600" letter-spacing="1.2"')}
+  const head = `${mono(pad, headY, 12, C.blue, narrow ? `THE ${config.nickname} SHOW` : `THE ${config.nickname} SHOW, LIVE FROM GITHUB`, 'font-weight="600" letter-spacing="1.2"')}
 ${mono((narrow ? w : tear) - pad, headY, 11, C.muted, updated, 'text-anchor="end"')}<circle class="live" cx="${n1((narrow ? w : tear) - pad - updated.length * 6.6 - 11)}" cy="${headY - 4}" r="3.5" fill="${C.green}"/>`;
 
   const bars = (x, y, height, total) => {
@@ -255,10 +255,10 @@ ${mono((narrow ? w : tear) - pad, headY, 11, C.muted, updated, 'text-anchor="end
   };
   // the whole card links to the repositories, so the stub says "go"
   const go = (x, y) =>
-    `<circle cx="${x}" cy="${y}" r="17" fill="${C.ink}"/><path class="go" d="M${x - 7} ${y}h12m-5-5l5 5-5 5" fill="none" stroke="${C.pink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    `<circle cx="${x}" cy="${y}" r="17" fill="${C.ink}"/><path class="go" d="M${x - 7} ${y}h12m-5-5l5 5-5 5" fill="none" stroke="${C.blue}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
   const stub = narrow
-    ? `<rect y="${tear}" width="${w}" height="${h - tear}" fill="${C.pink}"/>${poster(pad, 346, 48, C.ink, 'ADMIT ONE')}${bars(236, 313, 33, 92)}${go(359, 329.5)}`
-    : `<rect x="${tear}" width="${w - tear}" height="${h}" fill="${C.pink}"/>${poster(650, 74, 56, C.ink, 'ADMIT')}${poster(650, 121, 56, C.ink, 'ONE')}${go(767, 102)}${bars(650, 138, 28, 135)}`;
+    ? `<rect y="${tear}" width="${w}" height="${h - tear}" fill="${C.blue}"/>${poster(pad, 346, 48, C.ink, 'ADMIT ONE')}${bars(236, 313, 33, 92)}${go(359, 329.5)}`
+    : `<rect x="${tear}" width="${w - tear}" height="${h}" fill="${C.blue}"/>${poster(650, 74, 56, C.ink, 'ADMIT')}${poster(650, 121, 56, C.ink, 'ONE')}${go(767, 102)}${bars(650, 138, 28, 135)}`;
 
   const along = narrow ? w : h;
   const dots = Math.floor((along - 48) / 12);
@@ -269,7 +269,7 @@ ${mono((narrow ? w : tear) - pad, headY, 11, C.muted, updated, 'text-anchor="end
     w, h, bg: 'none', radius: 18,
     label: `Admit one. ${number(stats.contributions)} contributions in the last year, ${number(stats.pullRequests)} pull requests, ${number(stats.repos)} original public repos, on GitHub since ${stats.since}`,
     defs: `<mask id="punch"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${holes}</g></mask>
-<radialGradient id="glow" cx="0" cy="0" r="1"><stop offset="0" stop-color="#5a1236" stop-opacity=".55"/><stop offset="1" stop-color="#5a1236" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx="0" cy="0" r="1"><stop offset="0" stop-color="#1d3650" stop-opacity=".55"/><stop offset="1" stop-color="#1d3650" stop-opacity="0"/></radialGradient>
 <linearGradient id="sh"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
     css: `@keyframes in{from{opacity:0;transform:translateY(10px)}}.in{animation:in .7s ease-out backwards}
 @keyframes live{50%{opacity:.3}}.live{animation:live 2s ease-in-out infinite}
