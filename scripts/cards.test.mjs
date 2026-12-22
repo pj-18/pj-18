@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { build, toStats } from './build.mjs';
-import { calendarCard, castCard, drawAll, esc, guestCard, heat, wrap } from './cards.mjs';
+import { calendarCard, castCard, drawAll, esc, guestCard, heat, linkButton, wrap } from './cards.mjs';
 
 const root = new URL('../', import.meta.url);
 const config = JSON.parse(await readFile(new URL('profile.config.json', root), 'utf8'));
@@ -51,7 +51,9 @@ function assertWellFormed(xml, name) {
   assert.deepEqual(stack, [], `${name}: unclosed tags`);
   assert.ok(!text.includes('<'), `${name}: stray <`);
   assert.ok(!/&(?!(amp|lt|gt|quot|#39);)/.test(xml), `${name}: stray &`);
-  assert.ok(!/NaN|undefined|Infinity|\[object/.test(xml), `${name}: a value is missing`);
+  // the embedded font is random-looking letters, which can spell NaN by chance
+  const drawn = xml.replace(/base64,[A-Za-z0-9+/=]+/g, '');
+  assert.ok(!/NaN|undefined|Infinity|\[object/.test(drawn), `${name}: a value is missing`);
 }
 
 test('every card is well-formed and self-contained', () => {
@@ -59,7 +61,7 @@ test('every card is well-formed and self-contained', () => {
   assert.equal(Object.keys(files).length, 10 + config.links.length + config.projects.length);
   for (const [name, xml] of Object.entries(files)) {
     assertWellFormed(xml, name);
-    assert.ok(!/<script|<image|<foreignObject|@import|url\((?!#)/i.test(xml), `${name}: loads something from outside`);
+    assert.ok(!/<script|<image|<foreignObject|@import|url\((?!#|data:font\/woff2;base64,)/i.test(xml), `${name}: loads something from outside`);
     assert.match(xml, /prefers-reduced-motion/);
   }
 });
@@ -102,6 +104,17 @@ test('languages: this repo is left out, small ones fold into Other', () => {
 test('the pull request is labelled with its real state', () => {
   for (const [state, words] of [['OPEN', 'Open, in review'], ['MERGED', 'Merged'], ['CLOSED', 'Closed']]) {
     assert.ok(guestCard({ number: 1, title: 'x', state, repo: 'a/b' }).includes(`>${words}<`));
+  }
+});
+
+test('link buttons carry a real logo, with logo and label centred together', () => {
+  for (const link of config.links) {
+    const xml = linkButton(link);
+    const width = Number(xml.match(/width="(\d+)"/)[1]);
+    const left = Number(xml.match(/<g transform="translate\(([\d.]+)/)[1]);
+    const [, x, length] = xml.match(/<text x="([\d.]+)".*textLength="([\d.]+)"/).map(Number);
+    assert.ok(left >= 12, `${link.id}: too wide for its button`);
+    assert.ok(Math.abs(left - (width - x - length)) <= 0.3, `${link.id}: off centre`);
   }
 });
 
