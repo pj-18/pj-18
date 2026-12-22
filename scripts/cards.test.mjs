@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { build, toStats } from './build.mjs';
-import { calendarCard, castCard, drawAll, esc, guestCard, heat, linkButton, titleCard, wrap } from './cards.mjs';
+import { calendarCard, castCard, drawAll, esc, guestCard, heat, linkButton, ticketCard, titleCard, wrap } from './cards.mjs';
 
 const root = new URL('../', import.meta.url);
 const config = JSON.parse(await readFile(new URL('profile.config.json', root), 'utf8'));
@@ -127,6 +127,19 @@ test('every card carries the fonts its text is set in', () => {
     if (/class="c[ "]/.test(xml)) assert.ok(has('Archivo Condensed', 850), `${name}: condensed`);
     if (xml.includes('class="s"')) assert.ok(has('Instrument Serif', 400), `${name}: serif`);
     if (xml.includes('class="m"')) assert.ok(has('JetBrains Mono', '100 800'), `${name}: mono`);
+  }
+});
+
+test('the ticket shrinks its numbers to fit the columns', () => {
+  for (const narrow of [false, true]) {
+    const size = (contributions) => {
+      const xml = ticketCard(config, { contributions, pullRequests: 23, repos: 8, since: 2018, printed: '1 Jan 2026' }, { narrow });
+      assertWellFormed(xml, 'ticket');
+      assert.ok(xml.includes(`>${contributions.toLocaleString('en-US')}<`));
+      return Number(xml.match(/class="in"[^>]*><text[^>]*font-size="([\d.]+)"/)[1]);
+    };
+    assert.equal(size(87), 60);
+    assert.ok(size(12345) * 6 <= 270 + 1);
   }
 });
 

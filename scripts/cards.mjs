@@ -32,7 +32,7 @@ const C = {
   ink: '#0d0c0a', panel: '#16140f', hole: '#2a2620', line: '#3a352c',
   paper: '#f3ead8', dim: '#d6ccb6', muted: '#a89f8b',
   amber: '#ffb627', red: '#ff5a3c', green: '#5fdc8f', violet: '#a78bfa',
-  ticket: '#ebe6df', ticketInk: '#1b191c', ticketDim: '#5d564c', ticketRed: '#b0301a',
+  buttonInk: '#1b191c',
 };
 const F = {
   condensed: "'Archivo Condensed','Arial Narrow','Roboto Condensed',Arial,sans-serif",
@@ -209,58 +209,80 @@ export function linkButton(link) {
   return svg({
     w, h, radius: h / 2, bg: C.paper, archivo: ARCHIVO_600, label: link.label, defs: logo?.defs,
     body: `${logo ? `<g transform="translate(${n1(x)} ${n1(h / 2 - (logo.h * scale) / 2)}) scale(${scale.toFixed(4)})">${logo.body}</g>` : ''}
-${t(x + logoW + (logo ? gap : 0), baseline, size, C.ticketInk, link.label, `font-weight="600" textLength="${n1(textW)}" lengthAdjust="spacingAndGlyphs"`)}`,
+${t(x + logoW + (logo ? gap : 0), baseline, size, C.buttonInk, link.label, `font-weight="600" textLength="${n1(textW)}" lengthAdjust="spacingAndGlyphs"`)}`,
   });
 }
 
 /* ---------- admit-one ticket ---------- */
 
+// A dark pass with an amber tear-off stub. The notches and the perforation are real holes, so the page shows through.
 export function ticketCard(config, stats, { narrow = false } = {}) {
   const w = narrow ? 400 : 808;
-  const h = narrow ? 372 : 216;
+  const h = narrow ? 372 : 200;
+  const tear = narrow ? 284 : 624; // where the stub starts: down the card on phones, across it otherwise
+  const pad = narrow ? 24 : 32;
   const items = [
     [number(stats.contributions), 'contributions', 'in the last year'],
     [number(stats.pullRequests), 'pull requests', 'opened'],
     [number(stats.repos), 'original repos', 'public, no forks'],
     [String(stats.since), 'first credit', 'joined GitHub'],
   ];
-  const stat = ([value, a, b], x, y, i) =>
-    `<g class="in" style="animation-delay:${n1(0.15 * i)}s">${t(x, y, 43, C.ticketInk, value, 'font-weight="900"')}${mono(x, y + 22, 12.5, C.ticketInk, a, 'font-weight="700"')}${mono(x, y + 39, 11.5, C.ticketDim, b)}</g>`;
+  const size = n1(Math.min(60, 270 / Math.max(...items.map(([value]) => value.length))));
+  const colW = narrow ? 188 : 143;
+  const figures = items
+    .map(([value, label, note], i) => {
+      const x = pad + (narrow ? i % 2 : i) * colW;
+      const y = narrow ? 106 + Math.floor(i / 2) * 112 : 122;
+      return `<g class="in" style="animation-delay:${n1(0.12 * i)}s">${poster(x, y, size, i ? C.paper : C.amber, value)}${mono(x, y + 26, 12.5, C.paper, label, 'font-weight="600"')}${mono(x, y + 44, 11, C.muted, note)}</g>`;
+    })
+    .join('\n');
+  const rules = narrow ? `M${pad} 164H${w - pad}M194 68V150M194 180V262` : `M157 80V166M300 80V166M443 80V166`;
+  const updated = `Updated ${stats.printed}`;
+  const headY = narrow ? 42 : 44;
+  const head = `${mono(pad, headY, 12, C.amber, narrow ? `THE ${config.nickname} SHOW` : `THE ${config.nickname} SHOW, LIVE FROM GITHUB`, 'font-weight="600" letter-spacing="1.2"')}
+${mono((narrow ? w : tear) - pad, headY, 11, C.muted, updated, 'text-anchor="end"')}<circle class="live" cx="${n1((narrow ? w : tear) - pad - updated.length * 6.6 - 11)}" cy="${headY - 4}" r="3.5" fill="${C.green}"/>`;
+
   const bars = (x, y, height, total) => {
     let at = x;
     let out = '';
     for (let i = 0; at < x + total; i++) {
       const thick = [2, 1, 3, 1, 2, 4, 1, 2][(i * 5 + config.login.length) % 8];
       if (at + thick > x + total) break;
-      out += `<rect x="${at}" y="${y}" width="${thick}" height="${height}" fill="${C.ticketInk}"/>`;
+      out += `<rect x="${at}" y="${y}" width="${thick}" height="${height}" fill="${C.ink}"/>`;
       at += thick + [2, 3, 2, 1][i % 4];
     }
     return out;
   };
-  let shape, body;
-  if (narrow) {
-    shape = 'M26 16H374a10 10 0 0 1 10 10V254a12 12 0 0 0 0 24V346a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10V278a12 12 0 0 0 0-24V26a10 10 0 0 1 10-10Z';
-    body = `${mono(36, 46, 11.5, C.ticketRed, `THE ${config.nickname} SHOW, LIVE FROM GITHUB`, 'font-weight="700" letter-spacing=".5"')}
-${items.map((it, i) => stat(it, 36 + (i % 2) * 178, 102 + Math.floor(i / 2) * 96, i)).join('')}
-<path d="M34 266H366" stroke="${C.ticketDim}" stroke-width="2" stroke-dasharray="3 6"/>
-${poster(36, 322, 42, C.ticketRed, 'ADMIT ONE')}${mono(36, 342, 11, C.ticketDim, `Printed ${stats.printed}`)}${bars(222, 292, 48, 142)}`;
-  } else {
-    shape = 'M26 16H604a12 12 0 0 0 24 0H782a10 10 0 0 1 10 10V190a10 10 0 0 1-10 10H628a12 12 0 0 0-24 0H26a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10Z';
-    body = `${mono(40, 50, 12.5, C.ticketRed, `THE ${config.nickname} SHOW, LIVE FROM GITHUB`, 'font-weight="700" letter-spacing="1"')}
-<path d="M40 64H580" stroke="${C.ticketDim}" stroke-width="1" opacity=".5"/>
-${items.map((it, i) => stat(it, 40 + i * 139, 122, i)).join('')}
-<path d="M616 36V182" stroke="${C.ticketDim}" stroke-width="2" stroke-dasharray="3 6"/>
-${poster(644, 72, 52, C.ticketRed, 'ADMIT')}${poster(644, 115, 52, C.ticketRed, 'ONE')}${bars(644, 128, 32, 124)}${mono(644, 178, 10.5, C.ticketDim, `Printed ${stats.printed}`)}`;
-  }
+  // the whole card links to the repositories, so the stub says "go"
+  const go = (x, y) =>
+    `<circle cx="${x}" cy="${y}" r="17" fill="${C.ink}"/><path class="go" d="M${x - 7} ${y}h12m-5-5l5 5-5 5" fill="none" stroke="${C.amber}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const stub = narrow
+    ? `<rect y="${tear}" width="${w}" height="${h - tear}" fill="${C.amber}"/>${poster(pad, 346, 48, C.ink, 'ADMIT ONE')}${bars(236, 313, 33, 92)}${go(359, 329.5)}`
+    : `<rect x="${tear}" width="${w - tear}" height="${h}" fill="${C.amber}"/>${poster(650, 74, 56, C.ink, 'ADMIT')}${poster(650, 121, 56, C.ink, 'ONE')}${go(767, 102)}${bars(650, 138, 28, 135)}`;
+
+  const along = narrow ? w : h;
+  const dots = Math.floor((along - 48) / 12);
+  const holes = [[0, 11], [along, 11], ...range(dots).map((i) => [n1(along / 2 + (i - (dots - 1) / 2) * 12), 2])]
+    .map(([at, r]) => `<circle cx="${narrow ? at : tear}" cy="${narrow ? tear : at}" r="${r}"/>`)
+    .join('');
   return svg({
-    w, h,
+    w, h, bg: 'none', radius: 18,
     label: `Admit one. ${number(stats.contributions)} contributions in the last year, ${number(stats.pullRequests)} pull requests, ${number(stats.repos)} original public repos, on GitHub since ${stats.since}`,
-    defs: `<clipPath id="tk"><path d="${shape}"/></clipPath><linearGradient id="sh"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
+    defs: `<mask id="punch"><rect width="${w}" height="${h}" fill="#fff"/><g fill="#000">${holes}</g></mask>
+<radialGradient id="glow" cx="0" cy="0" r="1"><stop offset="0" stop-color="#5a3f12" stop-opacity=".55"/><stop offset="1" stop-color="#5a3f12" stop-opacity="0"/></radialGradient>
+<linearGradient id="sh"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
     css: `@keyframes in{from{opacity:0;transform:translateY(10px)}}.in{animation:in .7s ease-out backwards}
+@keyframes live{50%{opacity:.3}}.live{animation:live 2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}.go{animation:nudge 1.8s ease-in-out infinite}
 @keyframes shine{0%,60%{transform:translateX(-160px) skewX(-18deg)}100%{transform:translateX(${w + 160}px) skewX(-18deg)}}
 .shine{transform:translateX(-160px) skewX(-18deg);animation:shine 7s ease-in-out infinite}`,
-    body: `<path d="${shape}" fill="${C.ticket}"/><g clip-path="url(#tk)"><rect class="shine" width="90" height="${h}" fill="url(#sh)"/></g>
-${body}`,
+    body: `<g mask="url(#punch)"><rect width="${w}" height="${h}" fill="${C.panel}"/><rect width="${w}" height="${h}" fill="url(#glow)"/>
+<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="17" fill="none" stroke="${C.line}" stroke-width="2"/>
+${head}
+<path d="${rules}" stroke="${C.line}" stroke-width="1"/>
+${figures}
+${stub}
+<rect class="shine" width="90" height="${h}" fill="url(#sh)"/></g>`,
   });
 }
 
