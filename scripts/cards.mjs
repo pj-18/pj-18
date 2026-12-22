@@ -11,23 +11,19 @@ const face = (family, file, weight) =>
 const ARCHIVO = face('Archivo', 'archivo.woff2', '400 900');
 const ARCHIVO_600 = face('Archivo', 'archivo-600.woff2', '600');
 const CONDENSED = face('Archivo Condensed', 'archivo-condensed.woff2', '850');
-const CONDENSED_LIGHT = face('Archivo Condensed', 'archivo-condensed-light.woff2', '250'); // just ( and )
 const SERIF = face('Instrument Serif', 'instrument-serif-italic.woff2', '400').replace('{', '{font-style:italic;');
-const MONO = face('JetBrains Mono', 'jetbrains-mono-400.woff2', '400');
-const MONO_700 = face('JetBrains Mono', 'jetbrains-mono-700.woff2', '700');
-/** Letter widths, in thousandths of the font size. */
+const MONO = face('JetBrains Mono', 'jetbrains-mono.woff2', '100 800'); // variable
+/** Letter widths of the semibold cut, in thousandths of the font size. */
 const METRICS = JSON.parse(font('archivo-600.json'));
-const CONDENSED_METRICS = JSON.parse(font('archivo-condensed.json'));
 
 /** Only the fonts a card's text really uses, to keep the files small. */
 function facesFor(body, archivo) {
   const used = new Set();
-  for (const [tag] of body.matchAll(/<t(?:ext|span)\b[^>]*>/g)) {
-    if (tag.includes('class="m"')) used.add(tag.includes('font-weight="700"') ? MONO_700 : MONO);
+  for (const [tag] of body.matchAll(/<text[^>]*>/g)) {
+    if (tag.includes('class="m"')) used.add(MONO);
     else if (tag.includes('class="s"')) used.add(SERIF);
     else if (/class="[^"]*\bc\b/.test(tag)) used.add(CONDENSED);
-    else if (tag.includes('font-weight="250"')) used.add(CONDENSED_LIGHT);
-    else if (tag.startsWith('<text')) used.add(archivo);
+    else used.add(archivo);
   }
   return [...used].join('\n');
 }
@@ -101,9 +97,6 @@ const t = (x, y, size, fill, text, extra = '') =>
 const mono = (x, y, size, fill, text, extra = '') => t(x, y, size, fill, text, `class="m" ${extra}`);
 /** The heavy condensed cut, always at its natural width: stretching it to fit is what makes it ugly. */
 const poster = (x, y, size, fill, text, extra = '') => t(x, y, size, fill, text, `class="c" ${extra}`);
-/** Width of condensed text at size 1. Round brackets are drawn in the light cut, as on the portfolio. */
-const posterWidth = (text) =>
-  [...text].reduce((sum, c) => sum + (CONDENSED_METRICS.light[c] ?? CONDENSED_METRICS.widths[c] ?? 600), 0) / 1000;
 
 const FILM_CSS = `@keyframes film{to{transform:translateX(-24px)}}.film{animation:film 1.6s linear infinite}`;
 const film = (w, y) =>
@@ -121,24 +114,27 @@ export function titleCard(config, { narrow = false } = {}) {
   const mid = 'text-anchor="middle"';
   const cx = w / 2;
   const cy = h / 2;
-  // "PRAVEEN KUMAR (PJ)": one line, or two on phones, at the largest size that leaves a margin
+  // Set like the name on the portfolio's hero: JetBrains Mono 600, capitals, widely spaced.
+  // One line, or two on phones, at the largest size that leaves a margin. Every letter is 0.6em wide.
   const [first, ...rest] = name.split(' ');
   const lines = narrow && rest.length ? [first, `${rest.join(' ')} `] : [`${name} `];
-  const widest = Math.max(...lines.map((line, i) => posterWidth(line) + (i === lines.length - 1 ? posterWidth(nick) : 0)));
-  const size = n1(Math.min(96, (w - (narrow ? 56 : 84)) / widest));
-  const thin = (bracket) => `<tspan font-weight="250">${bracket}</tspan>`;
+  const longest = Math.max(...lines.map((line, i) => line.length + (i === lines.length - 1 ? nick.length : 0)));
+  const tracking = 0.16;
+  const size = n1(Math.min(60, (w - (narrow ? 56 : 88)) / (longest * (0.6 + tracking) - tracking)));
   const title = lines
     .map((line, i) => {
       const last = i === lines.length - 1;
-      const y = narrow ? 212 - (lines.length - 1 - i) * 70 : 174;
-      return `<text class="c" x="${cx}" y="${y}" font-size="${size}" fill="${C.paper}" ${mid}>${esc(line)}${last ? `<tspan fill="${C.amber}">${thin('(')}${esc(config.nickname)}${thin(')')}</tspan>` : ''}</text>`;
+      const y = narrow ? 196 - (lines.length - 1 - i) * 58 : 148;
+      // the space after the final letter counts towards the width, so shift by half of it to stay centred
+      const x = n1(cx + (size * tracking) / 2);
+      return `<text class="m" x="${x}" y="${y}" font-size="${size}" font-weight="600" letter-spacing="${n1(size * tracking)}" fill="${C.paper}" ${mid}>${esc(line)}${last ? `<tspan fill="${C.amber}">${esc(nick)}</tspan>` : ''}</text>`;
     })
     .join('');
   const credits = narrow
-    ? t(cx, 251, 23, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
-      mono(cx, 284, 11.5, C.muted, config.motto, mid)
-    : t(cx, 219, 30, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
-      mono(cx, 251, 13, C.muted, config.motto, mid);
+    ? t(cx, 241, 23, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
+      mono(cx, 274, 11.5, C.muted, config.motto, mid)
+    : t(cx, 199, 30, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
+      mono(cx, 233, 13, C.muted, config.motto, mid);
   const count = [3, 2, 1]
     .map((d, i) => `<text class="c d d${i}" x="${cx}" y="${cy + 41}" font-size="120" fill="${C.paper}" ${mid}>${d}</text>`)
     .join('');
@@ -162,7 +158,7 @@ export function titleCard(config, { narrow = false } = {}) {
 @keyframes show{from{opacity:0}}`,
     body: `<rect class="beam" width="${w}" height="${h}" fill="url(#beam)"/>
 <rect class="scratch" x="${n1(w * 0.18)}" width="1" height="${h}" fill="${C.paper}" opacity=".07"/>
-<g class="show">${mono(cx, narrow ? 66 : 74, narrow ? 12 : 13, C.amber, 'A FEATURE PRESENTATION', `${mid} letter-spacing="3"`)}
+<g class="show">${mono(cx, 84, narrow ? 12 : 13, C.amber, 'A FEATURE PRESENTATION', `${mid} letter-spacing="3"`)}
 ${title}
 ${credits}</g>
 <g class="leader"><path d="M0 ${cy}H${w}M${cx} 0V${h}" stroke="${C.line}" stroke-width="1.5"/>

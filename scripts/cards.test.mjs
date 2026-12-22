@@ -113,9 +113,9 @@ test('the title is never stretched, and a long name still fits', () => {
       const xml = titleCard({ ...config, name }, { narrow });
       assertWellFormed(xml, 'title');
       assert.ok(!xml.includes('textLength'), 'the title is stretched to fit');
-      return Number(xml.match(/<text class="c" [^>]*font-size="([\d.]+)"/)[1]);
+      return Number(xml.match(/<text class="m" [^>]*font-size="([\d.]+)" font-weight="600"/)[1]);
     };
-    assert.ok(size(config.name) >= 75);
+    assert.ok(size(config.name) >= 44);
     assert.ok(size(`${config.name} the Second`) < size(config.name));
   }
 });
@@ -125,10 +125,8 @@ test('every card carries the fonts its text is set in', () => {
   for (const [name, xml] of Object.entries(files)) {
     const has = (family, weight) => new RegExp(`font-family:'${family}';font-weight:${weight};`).test(xml);
     if (/class="c[ "]/.test(xml)) assert.ok(has('Archivo Condensed', 850), `${name}: condensed`);
-    if (xml.includes('<tspan font-weight="250"')) assert.ok(has('Archivo Condensed', 250), `${name}: thin brackets`);
     if (xml.includes('class="s"')) assert.ok(has('Instrument Serif', 400), `${name}: serif`);
-    if (/class="m" (?![^>]*font-weight)/.test(xml)) assert.ok(has('JetBrains Mono', 400), `${name}: mono`);
-    if (/class="m" [^>]*font-weight="700"/.test(xml)) assert.ok(has('JetBrains Mono', 700), `${name}: bold mono`);
+    if (xml.includes('class="m"')) assert.ok(has('JetBrains Mono', '100 800'), `${name}: mono`);
   }
 });
 
