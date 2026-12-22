@@ -1,17 +1,32 @@
 // Every card on the profile: plain data in, one self-contained SVG string out.
-// GitHub shows these through <img>, so: no scripts and no external files. The font travels inside each card.
+// GitHub shows these through <img>, so: no scripts and no external files. The fonts travel inside each card.
 // The un-animated state is always the finished picture; animations only play *towards* it.
 
 import { readFileSync } from 'node:fs';
 
-// Archivo, the portfolio's typeface, cut down to basic Latin (licence: fonts/OFL.txt).
+// The portfolio's typefaces, cut down to basic Latin (licences: fonts/OFL.txt).
 const font = (file) => readFileSync(new URL(`fonts/${file}`, import.meta.url));
-const face = (file, weight) =>
-  `@font-face{font-family:'Archivo';font-weight:${weight};src:url(data:font/woff2;base64,${font(file).toString('base64')}) format('woff2')}`;
-const ARCHIVO = face('archivo.woff2', '400 900');
-const ARCHIVO_600 = face('archivo-600.woff2', '600');
+const face = (family, file, weight) =>
+  `@font-face{font-family:'${family}';font-weight:${weight};src:url(data:font/woff2;base64,${font(file).toString('base64')}) format('woff2')}`;
+const ARCHIVO = face('Archivo', 'archivo.woff2', '400 900');
+const ARCHIVO_600 = face('Archivo', 'archivo-600.woff2', '600');
+const CONDENSED = face('Archivo Condensed', 'archivo-condensed.woff2', '850');
+const SERIF = face('Instrument Serif', 'instrument-serif-italic.woff2', '400').replace('{', '{font-style:italic;');
+const MONO = face('JetBrains Mono', 'jetbrains-mono.woff2', '100 800'); // variable
 /** Letter widths of the semibold cut, in thousandths of the font size. */
 const METRICS = JSON.parse(font('archivo-600.json'));
+
+/** Only the fonts a card's text really uses, to keep the files small. */
+function facesFor(body, archivo) {
+  const used = new Set();
+  for (const [tag] of body.matchAll(/<text[^>]*>/g)) {
+    if (tag.includes('class="m"')) used.add(MONO);
+    else if (tag.includes('class="s"')) used.add(SERIF);
+    else if (/class="[^"]*\bc\b/.test(tag)) used.add(CONDENSED);
+    else used.add(archivo);
+  }
+  return [...used].join('\n');
+}
 
 const C = {
   ink: '#0d0c0a', panel: '#16140f', hole: '#2a2620', line: '#3a352c',
@@ -20,6 +35,7 @@ const C = {
   ticket: '#ebe6df', ticketInk: '#1b191c', ticketDim: '#5d564c', ticketRed: '#b0301a',
 };
 const F = {
+  condensed: "'Archivo Condensed','Arial Narrow','Roboto Condensed',Arial,sans-serif",
   display: "'Archivo','Arial Narrow','Roboto Condensed','Helvetica Neue',Arial,sans-serif",
   serif: "'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif",
   mono: "'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace",
@@ -56,12 +72,13 @@ export function wrap(text, max, lines = 3) {
   return kept;
 }
 
-function svg({ w, h, label, css = '', defs = '', body, radius = 14, bg = C.panel, type = ARCHIVO }) {
+function svg({ w, h, label, css = '', defs = '', body, radius = 14, bg = C.panel, archivo = ARCHIVO }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">
 <title>${esc(label)}</title>
 <style>
-${type}
+${facesFor(body, archivo)}
 text{font-family:${F.display}}
+.c{font-family:${F.condensed};font-weight:850}
 .m{font-family:${F.mono}}
 .s{font-family:${F.serif};font-style:italic}
 ${css}
@@ -78,9 +95,8 @@ ${body}
 const t = (x, y, size, fill, text, extra = '') =>
   `<text x="${n1(x)}" y="${n1(y)}" font-size="${size}" fill="${fill}" ${extra}>${esc(text)}</text>`;
 const mono = (x, y, size, fill, text, extra = '') => t(x, y, size, fill, text, `class="m" ${extra}`);
-/** Heavy type squeezed to an exact width, so it looks the same whichever font the visitor has. */
-const poster = (x, y, size, fill, text, width, extra = '') =>
-  t(x, y, size, fill, text, `font-weight="900" word-spacing="${n1(size * 0.14)}" textLength="${n1(width)}" lengthAdjust="spacingAndGlyphs" ${extra}`);
+/** The heavy condensed cut, always at its natural width: stretching it to fit is what makes it ugly. */
+const poster = (x, y, size, fill, text, extra = '') => t(x, y, size, fill, text, `class="c" ${extra}`);
 
 const FILM_CSS = `@keyframes film{to{transform:translateX(-24px)}}.film{animation:film 1.6s linear infinite}`;
 const film = (w, y) =>
@@ -98,23 +114,29 @@ export function titleCard(config, { narrow = false } = {}) {
   const mid = 'text-anchor="middle"';
   const cx = w / 2;
   const cy = h / 2;
-  let title;
-  if (narrow) {
-    const [first, ...rest] = name.split(' ');
-    const second = rest.join(' ');
-    title = second
-      ? poster(32, 142, 78, C.paper, first, 336) + poster(32, 212, 78, C.paper, second, 216) + poster(262, 212, 78, C.amber, nick, 106)
-      : poster(32, 142, 78, C.paper, first, 336) + poster(32, 212, 78, C.amber, nick, 106);
-  } else {
-    title = poster(44, 176, 98, C.paper, name, 566) + poster(630, 176, 98, C.amber, nick, 134);
-  }
+  // Set like the name on the portfolio's hero: JetBrains Mono 600, capitals, widely spaced.
+  // One line, or two on phones, at the largest size that leaves a margin. Every letter is 0.6em wide.
+  const [first, ...rest] = name.split(' ');
+  const lines = narrow && rest.length ? [first, `${rest.join(' ')} `] : [`${name} `];
+  const longest = Math.max(...lines.map((line, i) => line.length + (i === lines.length - 1 ? nick.length : 0)));
+  const tracking = 0.16;
+  const size = n1(Math.min(60, (w - (narrow ? 56 : 88)) / (longest * (0.6 + tracking) - tracking)));
+  const title = lines
+    .map((line, i) => {
+      const last = i === lines.length - 1;
+      const y = narrow ? 196 - (lines.length - 1 - i) * 58 : 148;
+      // the space after the final letter counts towards the width, so shift by half of it to stay centred
+      const x = n1(cx + (size * tracking) / 2);
+      return `<text class="m" x="${x}" y="${y}" font-size="${size}" font-weight="600" letter-spacing="${n1(size * tracking)}" fill="${C.paper}" ${mid}>${esc(line)}${last ? `<tspan fill="${C.amber}">${esc(nick)}</tspan>` : ''}</text>`;
+    })
+    .join('');
   const credits = narrow
-    ? t(cx, 250, 20, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
-      mono(cx, 284, 11.5, C.muted, config.motto, mid)
-    : t(cx, 219, 25, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
-      mono(cx, 251, 13, C.muted, config.motto, mid);
+    ? t(cx, 241, 23, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
+      mono(cx, 274, 11.5, C.muted, config.motto, mid)
+    : t(cx, 199, 30, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
+      mono(cx, 233, 13, C.muted, config.motto, mid);
   const count = [3, 2, 1]
-    .map((d, i) => `<text class="d d${i}" x="${cx}" y="${cy + 39}" font-size="110" font-weight="900" fill="${C.paper}" ${mid}>${d}</text>`)
+    .map((d, i) => `<text class="c d d${i}" x="${cx}" y="${cy + 41}" font-size="120" fill="${C.paper}" ${mid}>${d}</text>`)
     .join('');
   return svg({
     w, h, bg: C.ink,
@@ -136,7 +158,7 @@ export function titleCard(config, { narrow = false } = {}) {
 @keyframes show{from{opacity:0}}`,
     body: `<rect class="beam" width="${w}" height="${h}" fill="url(#beam)"/>
 <rect class="scratch" x="${n1(w * 0.18)}" width="1" height="${h}" fill="${C.paper}" opacity=".07"/>
-<g class="show">${mono(cx, narrow ? 66 : 74, narrow ? 12 : 13, C.amber, 'A FEATURE PRESENTATION', `${mid} letter-spacing="3"`)}
+<g class="show">${mono(cx, 84, narrow ? 12 : 13, C.amber, 'A FEATURE PRESENTATION', `${mid} letter-spacing="3"`)}
 ${title}
 ${credits}</g>
 <g class="leader"><path d="M0 ${cy}H${w}M${cx} 0V${h}" stroke="${C.line}" stroke-width="1.5"/>
@@ -185,7 +207,7 @@ export function linkButton(link) {
   const x = (w - logoW - (logo ? gap : 0) - textW) / 2;
   const baseline = h / 2 + (METRICS.capHeight * size) / 2000;
   return svg({
-    w, h, radius: h / 2, bg: C.paper, type: ARCHIVO_600, label: link.label, defs: logo?.defs,
+    w, h, radius: h / 2, bg: C.paper, archivo: ARCHIVO_600, label: link.label, defs: logo?.defs,
     body: `${logo ? `<g transform="translate(${n1(x)} ${n1(h / 2 - (logo.h * scale) / 2)}) scale(${scale.toFixed(4)})">${logo.body}</g>` : ''}
 ${t(x + logoW + (logo ? gap : 0), baseline, size, C.ticketInk, link.label, `font-weight="600" textLength="${n1(textW)}" lengthAdjust="spacingAndGlyphs"`)}`,
   });
@@ -221,14 +243,14 @@ export function ticketCard(config, stats, { narrow = false } = {}) {
     body = `${mono(36, 46, 11.5, C.ticketRed, `THE ${config.nickname} SHOW, LIVE FROM GITHUB`, 'font-weight="700" letter-spacing=".5"')}
 ${items.map((it, i) => stat(it, 36 + (i % 2) * 178, 102 + Math.floor(i / 2) * 96, i)).join('')}
 <path d="M34 266H366" stroke="${C.ticketDim}" stroke-width="2" stroke-dasharray="3 6"/>
-${poster(36, 322, 40, C.ticketRed, 'ADMIT ONE', 158)}${mono(36, 342, 11, C.ticketDim, `Printed ${stats.printed}`)}${bars(222, 292, 48, 142)}`;
+${poster(36, 322, 42, C.ticketRed, 'ADMIT ONE')}${mono(36, 342, 11, C.ticketDim, `Printed ${stats.printed}`)}${bars(222, 292, 48, 142)}`;
   } else {
     shape = 'M26 16H604a12 12 0 0 0 24 0H782a10 10 0 0 1 10 10V190a10 10 0 0 1-10 10H628a12 12 0 0 0-24 0H26a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10Z';
     body = `${mono(40, 50, 12.5, C.ticketRed, `THE ${config.nickname} SHOW, LIVE FROM GITHUB`, 'font-weight="700" letter-spacing="1"')}
 <path d="M40 64H580" stroke="${C.ticketDim}" stroke-width="1" opacity=".5"/>
 ${items.map((it, i) => stat(it, 40 + i * 139, 122, i)).join('')}
 <path d="M616 36V182" stroke="${C.ticketDim}" stroke-width="2" stroke-dasharray="3 6"/>
-${poster(644, 74, 44, C.ticketRed, 'ADMIT', 124)}${poster(644, 114, 44, C.ticketRed, 'ONE', 124)}${bars(644, 128, 32, 124)}${mono(644, 178, 10.5, C.ticketDim, `Printed ${stats.printed}`)}`;
+${poster(644, 72, 52, C.ticketRed, 'ADMIT')}${poster(644, 115, 52, C.ticketRed, 'ONE')}${bars(644, 128, 32, 124)}${mono(644, 178, 10.5, C.ticketDim, `Printed ${stats.printed}`)}`;
   }
   return svg({
     w, h,
@@ -447,7 +469,7 @@ export function guestCard(pr, { narrow = false } = {}) {
     body: `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="13" fill="none" stroke="${C.line}" stroke-width="2"/>
 ${t(pad, 42, 21, C.paper, 'Guest appearance', 'font-weight="800"')}
 ${mono(pad, 65, 12.5, C.muted, `${pr.repo} #${pr.number}`)}
-${lines.map((line, i) => t(pad, 95 + i * 24, narrow ? 17 : 18, C.dim, line, 'class="s"')).join('')}
+${lines.map((line, i) => t(pad, 96 + i * 24, narrow ? 20 : 21, C.dim, line, 'class="s"')).join('')}
 <rect x="${n1(pillX)}" y="${pillY}" width="${n1(pillW)}" height="26" rx="13" fill="${C.ink}" stroke="${C.line}"/>
 <circle ${pr.state === 'OPEN' ? 'class="dot"' : ''} cx="${n1(pillX + 14)}" cy="${pillY + 13}" r="4.5" fill="${color}"/>${mono(pillX + 25, pillY + 17, 12, C.paper, status)}`,
   });
