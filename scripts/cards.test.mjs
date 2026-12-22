@@ -187,8 +187,9 @@ test('a failed or incomplete fetch leaves the old cards alone', async () => {
 
 test('the README uses the same cards and links as profile.config.json', async () => {
   const readme = await readFile(new URL('README.md', root), 'utf8');
-  const used = new Set([...readme.matchAll(/assets\/([\w.-]+\.svg)/g)].map((m) => m[1]));
-  assert.deepEqual([...used].sort(), Object.keys(drawAll(config, toStats(config, answer()))).sort());
+  const used = new Set([...readme.matchAll(/(?:src|srcset)="([^"]+)"/g)].map((m) => m[1]));
+  const published = `https://raw.githubusercontent.com/${config.login}/${config.login}/cards/`;
+  assert.deepEqual([...used].sort(), Object.keys(drawAll(config, toStats(config, answer()))).map((name) => published + name).sort());
   for (const url of [config.url, config.guest, ...config.links.map((l) => l.url), ...config.projects.map((p) => p.url)]) {
     assert.ok(readme.includes(`href="${url}"`), `README has no link to ${url}`);
   }

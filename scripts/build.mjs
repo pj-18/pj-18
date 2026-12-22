@@ -1,4 +1,4 @@
-// Fetches public GitHub data and redraws the cards in assets/.
+// Fetches public GitHub data and redraws the cards in assets/, which the workflow publishes to the cards branch.
 //
 //   GITHUB_TOKEN=$(gh auth token) node scripts/build.mjs
 //

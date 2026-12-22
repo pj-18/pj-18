@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # commit the redrawn cards
+  contents: write # publish the redrawn cards
 
 concurrency:
   group: refresh
@@ -28,11 +28,15 @@ jobs:
       - run: node scripts/build.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Commit the new cards
+      # main only takes pull requests, so the cards live on a branch of their own: always one commit, replaced each time
+      - name: Publish the cards
+        working-directory: assets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git add assets
-          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git init --quiet --initial-branch=cards
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh the cards"
-          git push
+          git add .
+          git commit --quiet -m "Refresh the cards"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" cards
