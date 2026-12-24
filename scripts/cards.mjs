@@ -130,9 +130,9 @@ export function titleCard(config, { narrow = false } = {}) {
     })
     .join('');
   const credits = narrow
-    ? t(cx, 241, 23, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
+    ? mono(cx, 241, 15, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, mid) +
       mono(cx, 274, 11.5, C.muted, config.motto, mid)
-    : t(cx, 199, 30, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
+    : mono(cx, 199, 20, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, mid) +
       mono(cx, 233, 13, C.muted, config.motto, mid);
   return svg({
     w, h, bg: C.ink,
