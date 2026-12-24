@@ -113,7 +113,6 @@ export function titleCard(config, { narrow = false } = {}) {
   const nick = `(${config.nickname})`;
   const mid = 'text-anchor="middle"';
   const cx = w / 2;
-  const cy = h / 2;
   // Set like the name on the portfolio's hero: JetBrains Mono 600, capitals, widely spaced.
   // One line, or two on phones, at the largest size that leaves a margin. Every letter is 0.6em wide.
   const [first, ...rest] = name.split(' ');
@@ -135,9 +134,6 @@ export function titleCard(config, { narrow = false } = {}) {
       mono(cx, 274, 11.5, C.muted, config.motto, mid)
     : t(cx, 199, 30, C.dim, `${config.role}, ${config.tagline.toLowerCase()}`, `class="s" ${mid}`) +
       mono(cx, 233, 13, C.muted, config.motto, mid);
-  const count = [3, 2, 1]
-    .map((d, i) => `<text class="c d d${i}" x="${cx}" y="${cy + 41}" font-size="120" fill="${C.paper}" ${mid}>${d}</text>`)
-    .join('');
   return svg({
     w, h, bg: C.ink,
     label: `A feature presentation: ${config.name} (${config.nickname}), ${config.role}`,
@@ -147,24 +143,13 @@ export function titleCard(config, { narrow = false } = {}) {
 .beam{animation:flicker 4.5s ease-in-out infinite}
 @keyframes scratch{0%,100%{transform:translateX(0)}35%{transform:translateX(${n1(w * 0.5)}px)}70%{transform:translateX(${n1(w * 0.2)}px)}}
 .scratch{animation:scratch 11s steps(9) infinite}
-.d,.leader{opacity:0}
-.leader{animation:leader 2.1s linear}
-@keyframes leader{0%,94%{opacity:1}100%{opacity:0}}
-.d{animation:digit .7s linear}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}
-@keyframes digit{0%,96%{opacity:1}100%{opacity:0}}
-.hand{animation:hand .7s linear 3;transform-origin:${cx}px ${cy}px}
-@keyframes hand{to{transform:rotate(360deg)}}
-.show{animation:show .9s ease-out 2s backwards}
+.show{animation:show .9s ease-out backwards}
 @keyframes show{from{opacity:0}}`,
     body: `<rect class="beam" width="${w}" height="${h}" fill="url(#beam)"/>
 <rect class="scratch" x="${n1(w * 0.18)}" width="1" height="${h}" fill="${C.paper}" opacity=".07"/>
 <g class="show">${mono(cx, 84, narrow ? 12 : 13, C.amber, 'A FEATURE PRESENTATION', `${mid} letter-spacing="3"`)}
 ${title}
 ${credits}</g>
-<g class="leader"><path d="M0 ${cy}H${w}M${cx} 0V${h}" stroke="${C.line}" stroke-width="1.5"/>
-<circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="${C.dim}" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="78" fill="none" stroke="${C.dim}" stroke-width="1.5"/>
-<path class="hand" d="M${cx} ${cy}V${cy - 92}" stroke="${C.amber}" stroke-width="3"/></g>
-${count}
 ${film(w, 0)}${film(w, h - 22)}`,
   });
 }
