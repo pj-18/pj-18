@@ -31,11 +31,11 @@
       "art": "seats"
     },
     {
-      "repo": "imdb-randomizer",
+      "repo": "nextwatch",
       "genre": "Adventure",
       "blurb": "Spin a wheel to pick tonight's film from the IMDb Top 250. Watched ones never return.",
       "cta": "Spin the wheel",
-      "url": "https://pj-18.github.io/imdb-randomizer/",
+      "url": "https://nextwatch.urstrulypj.in/",
       "art": "wheel"
     },
     {
