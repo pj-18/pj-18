@@ -23,11 +23,11 @@
       "art": "bracket"
     },
     {
-      "repo": "bms-availability",
+      "repo": "rowhawk",
       "genre": "Thriller",
       "blurb": "Watches BookMyShow and emails me the moment seats open up. Runs on GitHub Actions.",
       "cta": "View code",
-      "url": "https://github.com/pj-18/bms-availability",
+      "url": "https://github.com/pj-18/rowhawk",
       "art": "seats"
     },
     {

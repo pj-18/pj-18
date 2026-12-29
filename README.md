@@ -14,7 +14,7 @@ For seven years I've been building web apps and the automated tests that keep th
 ### Now showing
 
 <a href="https://github.com/pj-18/gambit"><img src="https://raw.githubusercontent.com/pj-18/pj-18/cards/project-gambit.svg" width="402" alt="gambit: a chess tournament organizer. View code."></a>
-<a href="https://github.com/pj-18/bms-availability"><img src="https://raw.githubusercontent.com/pj-18/pj-18/cards/project-bms-availability.svg" width="402" alt="bms-availability: emails me when BookMyShow seats open up. View code."></a>
+<a href="https://github.com/pj-18/rowhawk"><img src="https://raw.githubusercontent.com/pj-18/pj-18/cards/project-rowhawk.svg" width="402" alt="rowhawk: emails me when BookMyShow seats open up. View code."></a>
 <a href="https://nextwatch.urstrulypj.in/"><img src="https://raw.githubusercontent.com/pj-18/pj-18/cards/project-nextwatch.svg" width="402" alt="nextwatch: spin a wheel to pick a film from the IMDb Top 250. Try it."></a>
 <a href="https://urstrulypj.in/"><img src="https://raw.githubusercontent.com/pj-18/pj-18/cards/project-urstrulypj.svg" width="402" alt="urstrulypj: my site, staged like a night at the cinema. Visit it."></a>
 
